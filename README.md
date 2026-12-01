@@ -29,7 +29,8 @@ La commande additionnelle est installée dans le compte utilisateur, pas dans Wo
 | WP-CLI | 2.12.0 | Installation, contrôles et distribution |
 | dist-archive-command | 3.1.0 | Package WP-CLI additionnel pour créer les ZIP |
 | Node.js | 24.18.0 | Tests JavaScript sans compilation |
-| Thème Kekidi | 1.4.9 | Présentation, modèles et compositions |
+| Thème Kekidi | 1.4.12 | Présentation, modèles et compositions |
+| Kekidi Affiche | 1.0.0 | Choix de l’affiche à télécharger dans l’éditeur d’articles |
 | Kekidi Contact | 2.0.0 | Création du formulaire et adaptation au thème |
 | Forminator (`forminator`) | 1.58.4 | Dépendance obligatoire de Contact, installée séparément |
 | Kekidi Quiz | 1.1.6 | Bloc de quiz classique et correction |
@@ -39,7 +40,7 @@ La commande additionnelle est installée dans le compte utilisateur, pas dans Wo
 | WordPress Importer | 0.9.7 | Import initial du XML, puis désactivation |
 | daisyUI / confettis | 5.6.3 / @hiseb/confetti 2.2.0 | Ressources embarquées avec leurs licences |
 
-Il n’y a pas d’étape de compilation npm ou Composer dans ce projet. Les blocs utilisent les API JavaScript WordPress et leurs fichiers de dépendances `.asset.php`. Le CSS daisyUI est précompilé : Tailwind n’est pas nécessaire. Composer est facultatif pour ajouter les outils de qualité PHP.
+Il n’y a pas d’étape de compilation npm ou Composer dans ce projet. Les blocs utilisent les API JavaScript WordPress et leurs fichiers de dépendances `.asset.php`. Le thème embarque une sélection de modules CSS précompilés de daisyUI. Composer est facultatif pour ajouter les outils de qualité PHP.
 
 Le thème et les extensions déclarent WordPress 6.6 et PHP 7.4 comme minima ; ces en-têtes ne prouvent pas la compatibilité de toutes les fonctions sur ces versions. Les versions du tableau décrivent l’environnement effectivement testé, pas les dernières versions publiées. Studio utilise SQLite ; tester aussi les parcours concernés sur l’hébergement cible MySQL/MariaDB.
 
@@ -53,6 +54,7 @@ Le thème et les extensions déclarent WordPress 6.6 et PHP 7.4 comme minima ; c
 | Structure des pages, en-têtes, footer, compositions | [templates/](wordpress/kekidi/templates/), [parts/](wordpress/kekidi/parts/), [patterns/](wordpress/kekidi/patterns/) |
 | Polices, daisyUI et préchargement | [assets/ du thème](wordpress/kekidi/assets/) |
 | Contact, quiz et scrutins | [kekidi-contact/](wordpress/kekidi-contact/), [kekidi-quiz/](wordpress/kekidi-quiz/), [kekidi-scrutins/](wordpress/kekidi-scrutins/) |
+| Téléchargement des affiches | [kekidi-affiche/](wordpress/kekidi-affiche/) |
 | Rôle Super éditeur | [kekidi-super-editeur.php](wordpress/kekidi-super-editeur/kekidi-super-editeur.php) |
 | Articles, pages et catégories du site | Administration WordPress et blocs Gutenberg |
 | Champs et labels du formulaire existant | Forminator ; la création initiale est définie dans [form.php](wordpress/kekidi-contact/form.php) |
@@ -71,7 +73,7 @@ Depuis Studio, exécuter cette commande avec le chemin du dépôt :
 eval-file /CHEMIN_DEPOT/scripts/build-zips.php
 ```
 
-La commande lit les versions dans les sources et génère les ZIP manquants à l’aide des fichiers `.distignore` de chaque composant. Elle valide les cinq archives avant de déplacer leurs versions antérieures dans `dist/backup/`. Les fichiers déjà présents dans ce dossier sont conservés. Si une archive de la version courante existe et diffère des sources, augmenter la version du composant.
+La commande lit les versions dans les sources et génère les ZIP manquants à l’aide des fichiers `.distignore` de chaque composant. Elle valide les archives avant de déplacer leurs versions antérieures dans `dist/backup/`. Les fichiers déjà présents dans ce dossier sont conservés. Si une archive de la version courante existe et diffère des sources, augmenter la version du composant.
 
 Pour relancer uniquement le contrôle de distribution :
 
@@ -79,7 +81,7 @@ Pour relancer uniquement le contrôle de distribution :
 eval-file /CHEMIN_DEPOT/wordpress/tests/distribution.php
 ```
 
-Il vérifie la structure des blocs, les ressources et références du thème, le XML initial, Forminator, les droits déclarés du rôle et les cinq ZIP correspondant aux versions des sources. Il compare le contenu de chaque fichier distribué et refuse les fichiers de développement dans les archives. Le contrôle PHP ne remplace pas la validation des blocs dans Gutenberg.
+Il vérifie la structure des blocs, les ressources et références du thème, le XML initial, Forminator, les droits déclarés du rôle et les ZIP correspondant aux versions des sources. Il compare le contenu de chaque fichier distribué et refuse les fichiers de développement dans les archives. Le contrôle PHP complète la validation des blocs dans Gutenberg.
 
 Les ZIP sont dans `dist/`, ignoré par Git. Les joindre à une Release GitHub pour une livraison identifiée et conservée.
 
@@ -92,7 +94,8 @@ Studio installe WordPress dans un dossier distinct du dépôt. Une modification 
 Exemples via l’outil `wp_cli`, ciblé sur son site de test :
 
 ```text
-theme install /CHEMIN_DEPOT/dist/kekidi-1.4.9.zip --force --activate
+theme install /CHEMIN_DEPOT/dist/kekidi-1.4.12.zip --force --activate
+plugin install /CHEMIN_DEPOT/dist/kekidi-affiche-1.0.0.zip --activate
 plugin install /CHEMIN_DEPOT/dist/kekidi-quiz-1.1.6.zip --force --activate
 ```
 
@@ -120,6 +123,7 @@ Démarrer le site de test avec les extensions nécessaires actives, puis exécut
 
 ```text
 eval-file /CHEMIN_DEPOT/wordpress/verify-theme.php
+eval-file /CHEMIN_DEPOT/wordpress/kekidi-affiche/tests/wordpress.php --user=admin
 eval-file /CHEMIN_DEPOT/wordpress/kekidi-quiz/tests/wordpress.php --user=admin
 eval-file /CHEMIN_DEPOT/wordpress/kekidi-scrutins/tests/wordpress.php --user=admin
 eval-file /CHEMIN_DEPOT/wordpress/kekidi-scrutins/tests/data.php --skip-plugins=kekidi-scrutins --user=admin
@@ -166,7 +170,7 @@ Ne pas remplacer la base de production par celle de Studio ni réimporter le XML
 
 Les thèmes, extensions et bibliothèques embarquées ne se mettent pas tous à jour ensemble :
 
-- **daisyUI** : remplacer `wordpress/kekidi/assets/daisyui.css` par une version officielle précise avec sa licence, augmenter la version du thème et vérifier site/Gutenberg. Le fichier `assets/kekidi.css` à l’intérieur du thème est une ressource de référence conservée ; les styles réellement chargés se modifient dans `style.css`.
+- **daisyUI** : exécuter `bash scripts/build-daisyui.sh` pour régénérer le CSS local et sa licence à partir du paquet officiel. Pour changer de version, mettre à jour la version et l’empreinte SHA-256 dans le script. Pour ajouter un composant, compléter sa liste de modules. Augmenter la version du thème et vérifier le site et Gutenberg. Le fichier `assets/kekidi.css` sert de référence. Les styles du thème se modifient dans `style.css`.
 - **Confettis** : mettre à jour les bibliothèques et licences des `vendor/` concernés, puis vérifier les deux quiz.
 - **Forminator/Koko/WordPress** : tester les mises à jour officielles et revoir les parcours affectés ; actualiser les versions testées dans la documentation.
 - **WP-CLI/dist-archive** : vérifier leur compatibilité avant de mettre à jour la chaîne de livraison.

@@ -121,7 +121,7 @@ defined( 'ABSPATH' ) || exit;
 <div class="wp-block-group collective-copy"><!-- wp:paragraph -->
 <p>Kekidi?! est porté par une initiative citoyenne. Notre point de départ : afficher des questions dans l’espace public et proposer un endroit simple pour en lire les réponses.</p>
 <!-- /wp:paragraph --><!-- wp:paragraph -->
-<p>Une question, un scan, une lecture. Et peut-être une conversation qui continue hors de l’écran.</p>
+<p>Nous ne sommes pas des experts des sujets abordés. Nos réponses ne seront pas parfaites, mais nous souhaitons qu’elles soient suffisantes pour vous donner envie de vous intéresser au sujet, de vous faire votre propre opinion et d’en débattre autour de vous.</p>
 <!-- /wp:paragraph --><!-- wp:paragraph {"className":"collective-action"} -->
 <p class="collective-action"><a class="read-link" href="#questions">Revenir aux questions <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></p>
 <!-- /wp:paragraph --></div>

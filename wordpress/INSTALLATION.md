@@ -16,6 +16,8 @@ Le thème se maintient directement dans `wordpress/kekidi/`. Les adaptations fai
 
 Les articles utilisent `/reponses/<slug>/`. Préserver toute adresse déjà diffusée ou imprimée ; un changement de titre ou de format réponse/quiz ne doit pas modifier le slug.
 
+Pour activer le téléchargement des affiches, installer et activer **Kekidi Affiche** avec le thème Kekidi 1.4.11 ou ultérieur. Dans Gutenberg, ouvrir **Article → Affiche à télécharger** et choisir un PDF, un PNG ou un JPEG. Le lien apparaît avant la navigation, après validation dans les quiz et scrutins. Si un modèle d’article est personnalisé dans **Apparence → Éditeur**, ajouter le bloc **Téléchargement de l’affiche** entre le contenu et la navigation dans ce modèle.
+
 ## Recette de mise à jour en préproduction
 
 1. Relever les versions WordPress, PHP, MySQL ou MariaDB et Forminator sur l’hébergement cible. Utiliser les mêmes versions en préproduction.

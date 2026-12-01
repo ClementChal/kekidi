@@ -28,7 +28,7 @@ try {
 	if ( ! wp_mkdir_p( $staging ) ) {
 		throw new RuntimeException( "Impossible de créer $staging." );
 	}
-	foreach ( array( 'kekidi', 'kekidi-contact', 'kekidi-quiz', 'kekidi-scrutins', 'kekidi-super-editeur' ) as $slug ) {
+	foreach ( array( 'kekidi', 'kekidi-affiche', 'kekidi-contact', 'kekidi-quiz', 'kekidi-scrutins', 'kekidi-super-editeur' ) as $slug ) {
 		$source = "$root/wordpress/$slug";
 		$main = 'kekidi' === $slug ? 'style.css' : "$slug.php";
 		$version = get_file_data( "$source/$main", array( 'version' => 'Version' ) )['version'];

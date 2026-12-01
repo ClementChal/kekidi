@@ -37,7 +37,7 @@ jobs:
           wp core download --version="${{ matrix.wordpress }}"
           wp config create --dbname=kekidi_ci --dbuser=root --dbpass=root --dbhost=127.0.0.1
           wp core install --url=http://localhost --title=Kekidi --admin_user=admin --admin_password=local-ci-only --admin_email=admin@example.invalid --skip-email
-      - name: Générer et contrôler les cinq archives
+      - name: Générer et contrôler les archives
         run: |
           cd "$RUNNER_TEMP/wordpress"
           export WP_CLI_PACKAGES_DIR="$(mktemp -d)"
@@ -50,7 +50,8 @@ jobs:
           cd "$RUNNER_TEMP/wordpress"
           wp theme install "$GITHUB_WORKSPACE"/dist/kekidi-[0-9]*.zip --activate
           wp plugin install forminator --version=1.58.6 --activate
-          wp plugin install "$GITHUB_WORKSPACE"/dist/kekidi-{contact,quiz,scrutins,super-editeur}-*.zip --activate
+          wp plugin install "$GITHUB_WORKSPACE"/dist/kekidi-{affiche,contact,quiz,scrutins,super-editeur}-*.zip --activate
+          wp eval-file "$GITHUB_WORKSPACE/wordpress/kekidi-affiche/tests/wordpress.php" --user=admin
           wp eval-file "$GITHUB_WORKSPACE/wordpress/kekidi-quiz/tests/wordpress.php" --user=admin
           wp eval-file "$GITHUB_WORKSPACE/wordpress/kekidi-scrutins/tests/wordpress.php" --user=admin
       - name: Rapport WordPress Coding Standards

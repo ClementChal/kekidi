@@ -86,12 +86,12 @@ foreach ( $xml->channel->item as $item ) {
 	$check( false === strpos( $content, 'Écrire ici' ), 'Contenu initial non renseigné' );
 }
 
-foreach ( array( 'kekidi', 'kekidi-contact', 'kekidi-quiz', 'kekidi-scrutins', 'kekidi-super-editeur' ) as $slug ) {
+foreach ( array( 'kekidi', 'kekidi-affiche', 'kekidi-contact', 'kekidi-quiz', 'kekidi-scrutins', 'kekidi-super-editeur' ) as $slug ) {
 	$directory = "$root/wordpress/$slug";
 	$main = 'kekidi' === $slug ? 'style.css' : "$slug.php";
 	$required = array( $main );
 	if ( 'kekidi' === $slug ) {
-		$required = array_merge( $required, array( 'functions.php', 'theme.json', 'templates/index.html', 'assets/daisyui.css', 'assets/kekidi-prefetch.js', 'assets/affiche-qr-illustratif.svg', 'assets/dm-sans-LICENSE.txt', 'assets/nunito-LICENSE.txt' ) );
+		$required = array_merge( $required, array( 'functions.php', 'theme.json', 'templates/index.html', 'assets/daisyui.css', 'assets/daisyui-LICENSE.txt', 'assets/kekidi-prefetch.js', 'assets/affiche-qr-illustratif.svg', 'assets/dm-sans-LICENSE.txt', 'assets/nunito-LICENSE.txt' ) );
 		foreach ( $config['settings']['typography']['fontFamilies'] as $font ) {
 			foreach ( $font['fontFace'] as $face ) {
 				foreach ( $face['src'] as $src ) {
@@ -108,6 +108,9 @@ foreach ( array( 'kekidi', 'kekidi-contact', 'kekidi-quiz', 'kekidi-scrutins', '
 	}
 	if ( 'kekidi-contact' === $slug ) {
 		$required = array_merge( $required, array( 'form.php', 'patterns/contact.php', 'view.js' ) );
+	}
+	if ( 'kekidi-affiche' === $slug ) {
+		$required = array_merge( $required, array( 'block/block.json', 'block/render.php', 'block/editor.js', 'block/editor.asset.php' ) );
 	}
 	foreach ( $required as $file ) {
 		$check( is_file( "$directory/$file" ), "Fichier requis absent : $slug/$file" );
@@ -138,4 +141,4 @@ foreach ( array( 'kekidi', 'kekidi-contact', 'kekidi-quiz', 'kekidi-scrutins', '
 	}
 	$zip->close();
 }
-WP_CLI::success( 'Sources, blocs, XML, dépendances et cinq archives versionnées vérifiés.' );
+WP_CLI::success( 'Sources, blocs, XML, dépendances et six archives versionnées vérifiés.' );

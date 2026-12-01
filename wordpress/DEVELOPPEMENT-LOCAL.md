@@ -56,6 +56,6 @@ studio wp theme install "$repo/dist/kekidi-$version.zip" --force --activate --pa
 studio stop --path "$recette"
 ```
 
-La commande valide les cinq ZIP et range leurs versions antérieures dans `dist/backup/`. Pour une extension, utilise `studio wp plugin install CHEMIN_DU_ZIP --force --activate --path "$recette"`. Installe Forminator avant Kekidi Contact.
+La commande valide les ZIP et range leurs versions antérieures dans `dist/backup/`. Pour une extension, utilise `studio wp plugin install CHEMIN_DU_ZIP --force --activate --path "$recette"`. Installe Forminator avant Kekidi Contact.
 
-[Commandes pour les cinq archives](../README.md#produire-une-livraison) · [Installation vierge](INSTALLATION-VIERGE.md)
+[Commandes pour les archives](../README.md#produire-une-livraison) · [Installation vierge](INSTALLATION-VIERGE.md)

@@ -1,7 +1,7 @@
 /*
 Theme Name: Kekidi
 Description: Le thème à blocs du collectif Kekidi?! — questions dans la rue, réponses ici.
-Version: 1.4.9
+Version: 1.4.12
 Requires at least: 6.6
 Requires PHP: 7.4
 Text Domain: kekidi
@@ -92,6 +92,19 @@ a{color:inherit;text-underline-offset:.25em}button,a{-webkit-tap-highlight-color
 :is(.answer-detail, .answer-wrap .wp-block-post-content, .post-type-post .is-root-container) a:where(:any-link:not(.wp-element-button, .wp-block-button__link, .wp-block-file__button)):active{background-color:var(--accent)}
 .answer-next{border-top:var(--line);padding-top:var(--space-4);gap:var(--space-3)}
 .answer-next a{max-width:100%}
+.poster-sharing{margin-top:var(--space-3)}
+.quiz-page>.poster-sharing{display:none}
+.quiz-page:has(.quiz-explanation.is-revealed, .vote-chart:not([hidden]))>.poster-sharing{display:block}
+.poster-download{
+  display:grid;grid-template-columns:minmax(0,1fr) 20px;align-items:center;gap:var(--space-2);
+  min-height:56px;padding:var(--space-2);border:var(--line);border-radius:var(--space-2);
+  background:var(--bg);color:var(--fg);font:600 1rem/1.4 var(--font-body);
+  text-decoration:none;overflow-wrap:break-word
+}
+.poster-download-icon{width:20px;height:20px}
+@media(hover:hover){.poster-download:hover{background:var(--surface);text-decoration:underline}}
+.poster-download:focus-visible{outline-offset:4px}
+.poster-download:active{background:var(--surface)}
 .answer-next .read-link{padding:var(--space-1);border-radius:var(--radius-control);text-underline-offset:.3em}
 .answer-header .nav-pill{gap:var(--space-1);transition:background 150ms var(--ease)}
 .answer-header .nav-pill:hover,.answer-next .read-link:hover{background:var(--surface-action)}

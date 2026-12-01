@@ -163,6 +163,8 @@ Une carte contient catégorie, question et action « Lire la réponse » ou « R
 
 Question H1, panneau jaune, explication, sources éventuelles, navigation. Aucun panneau vide ni source inventée. Dans tout le contenu de l’article, y compris dans Gutenberg, les liens éditoriaux ont un fond menthe, jaune au survol et rose à l’activation. Le soulignement est distinct après visite. Les boutons conservent leur style. Les sources externes ouvrent un nouvel onglet avec `noopener noreferrer`.
 
+Une affiche associée à l’article ajoute un lien pleine largeur sur fond papier entre le contenu et la navigation. Le libellé est « Télécharger l’affiche à imprimer », avec une icône décorative à droite. Les quiz et scrutins révèlent le lien après validation.
+
 Sur mobile, retour classique pleine largeur puis question suivante. Sur les quiz avant correction, retour secondaire à gauche et suite regroupée à droite avec flèche, écart 8 px. Navigation cyclique ; lien suivant absent si un seul article existe.
 
 ### Quiz classique
