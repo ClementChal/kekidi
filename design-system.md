@@ -100,7 +100,7 @@ Les URLs d’articles suivent `/reponses/<slug>/`. Préserver un slug déjà dif
 | Résultat | « Bien joué ! » sur jaune ou « Pas tout à fait ! » sur rose ; focus sur le résultat, annonce accessible. |
 | Après correction | Choix verrouillés, bouton de validation masqué, explication et sources révélées ; détail de correction disponible aux lecteurs d’écran. |
 
-Une à cinq propositions et au moins une correcte. Le corrigé doit correspondre exactement à la sélection ; ne pas considérer « au moins une bonne réponse » comme une réussite. Dans WordPress, une seule bonne réponse utilise des radios et « Une seule réponse possible. », plusieurs des cases et « Plusieurs réponses possibles. ». Message de réussite au singulier quand nécessaire.
+Une à six propositions et au moins une correcte. Le corrigé doit correspondre exactement à la sélection ; ne pas considérer « au moins une bonne réponse » comme une réussite. Dans WordPress, une seule bonne réponse utilise des radios et « Une seule réponse possible. », plusieurs des cases et « Plusieurs réponses possibles. ». Message de réussite au singulier quand nécessaire.
 
 WordPress stocke uniquement le dernier booléen juste/faux dans `localStorage`, après validation ; aucun choix restauré au rechargement. Révélation en 240 ms, durée réduite sur mobile, sans animation avec la préférence de réduction. Réussite complète : une seule gerbe de 180 confettis, palette rose/menthe/jaune/ciel, sans capturer les interactions.
 

@@ -15,7 +15,7 @@ Le contenu explicatif de l’exemple est provisoire. Seul le site local a été 
 
 1. **Articles → Ajouter un article** : saisir la question comme titre.
 2. Ajouter **Réponse quiz** depuis le menu des blocs ou depuis **Compositions → Kekidi**.
-3. Renseigner de 1 à 5 propositions et cocher les bonnes réponses. Les boutons permettent d’ajouter, déplacer ou supprimer une proposition.
+3. Renseigner de 1 à 6 propositions et cocher les bonnes réponses. Les boutons permettent d’ajouter, déplacer ou supprimer une proposition.
 4. Rédiger l’explication dans le bloc Paragraphe sous **Explication et sources**. Le titre H2 est modifiable. Pour citer une source, insérer un lien dans le texte. Pour ajouter du contenu, utiliser le **+** en bas du quiz pour parcourir les blocs disponibles, ou taper `/` suivi du nom du bloc sur une ligne vide.
 5. Choisir une catégorie, prévisualiser puis publier.
 
@@ -33,7 +33,7 @@ Après validation, seule la valeur booléenne true (tout juste) ou false (au moi
 
 ## Vérifications réalisées
 
-- Depuis la racine du dépôt, `node wordpress/kekidi-quiz/tests/runtime.mjs` : 32 sélections, résultat booléen, formulaire vierge au retour, remplacement du résultat, aucun stockage avant validation, ancien format ignoré, stockage bloqué et message de réussite au singulier.
+- Depuis la racine du dépôt, `node wordpress/kekidi-quiz/tests/runtime.mjs` vérifie les 64 sélections, le résultat booléen, le formulaire vierge au retour, le remplacement du résultat, le fonctionnement avec stockage bloqué et le message de réussite au singulier.
 - Studio WP-CLI `eval-file …/kekidi-quiz/tests/wordpress.php` : droits Éditeur, brouillon incomplet, publication valide, refus d’une publication invalide avec mise à jour du seul statut, conversion classique et permalien stable. Compte et article de test supprimés après le contrôle.
 - Blocs de l’exemple validés dans l’éditeur réel ; modification des bonnes réponses et consigne conditionnelle vérifiées dans Gutenberg.
 - Chromium : rendu aux largeurs 320, 390 et 1440 px, absence de débordement, correction et restauration après rechargement (contrôles antérieurs à la simplification du stockage), cartes d’accueil et réponses classiques préservées. Contrôle visuel mobile et couleurs comparées à la maquette.

@@ -33,7 +33,7 @@ La commande additionnelle est installée dans le compte utilisateur, pas dans Wo
 | Kekidi Affiche | 1.0.0 | Choix de l’affiche à télécharger dans l’éditeur d’articles |
 | Kekidi Contact | 2.0.0 | Création du formulaire et adaptation au thème |
 | Forminator (`forminator`) | 1.58.4 | Dépendance obligatoire de Contact, installée séparément |
-| Kekidi Quiz | 1.1.6 | Bloc de quiz classique et correction |
+| Kekidi Quiz | 1.1.7 | Bloc de quiz classique et correction |
 | Kekidi Scrutins | 1.0.5 | Bloc de scrutin, import contrôlé et instantanés |
 | Kekidi Super éditeur | 1.0.0 | Rôle optionnel avec accès à l’Éditeur de site |
 | Koko Analytics (`koko-analytics`) | 2.5.3 | Statistiques optionnelles, installées séparément |
@@ -96,7 +96,7 @@ Exemples via l’outil `wp_cli`, ciblé sur son site de test :
 ```text
 theme install /CHEMIN_DEPOT/dist/kekidi-1.4.12.zip --force --activate
 plugin install /CHEMIN_DEPOT/dist/kekidi-affiche-1.0.0.zip --activate
-plugin install /CHEMIN_DEPOT/dist/kekidi-quiz-1.1.6.zip --force --activate
+plugin install /CHEMIN_DEPOT/dist/kekidi-quiz-1.1.7.zip --force --activate
 ```
 
 Pour une installation neuve : page **Accueil** vide choisie dans **Réglages → Lecture** ; le modèle rend directement la composition `kekidi/accueil`. Importer le XML une seule fois, passer l’article d’exemple en brouillon et régler les permaliens `/reponses/%postname%/`.
@@ -115,7 +115,7 @@ Depuis la racine du dépôt :
 node wordpress/kekidi-quiz/tests/runtime.mjs
 ```
 
-Ce test vérifie les 32 sélections, le stockage booléen, le formulaire vierge au rechargement et le fonctionnement sans stockage disponible.
+Ce test vérifie les 64 sélections d’un quiz à six propositions, le stockage booléen, le formulaire vierge au rechargement et le fonctionnement sans stockage disponible.
 
 ### Intégration WordPress
 

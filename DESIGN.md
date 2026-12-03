@@ -169,7 +169,7 @@ Sur mobile, retour classique pleine largeur puis question suivante. Sur les quiz
 
 ### Quiz classique
 
-Une à cinq propositions, au moins une correcte. WordPress utilise une sélection exclusive et une consigne adaptée lorsqu’une seule réponse est correcte. Choix ciel clair, contrôle à droite ; sélection ciel soutenu ; validation rose. Sans sélection : message jaune et focus sur le premier choix.
+Une à six propositions, au moins une correcte. WordPress utilise une sélection exclusive et une consigne adaptée lorsqu’une seule réponse est correcte. Choix ciel clair, contrôle à droite ; sélection ciel soutenu ; validation rose. Sans sélection : message jaune et focus sur le premier choix.
 
 Après validation : résultat jaune si juste, rose si faux ; bonnes réponses menthe et cochées ; mauvaises réponses décochées ; oublis et choix erronés entourés de tirets de 2 px. Indications de correction accessibles aux lecteurs d’écran. Choix verrouillés, bouton masqué, focus sur le résultat ; explication et sources révélées, inaccessibles au clavier tant qu’elles sont cachées.
 

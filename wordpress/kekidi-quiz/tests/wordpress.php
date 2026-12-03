@@ -30,11 +30,20 @@ try {
     $choices[1]['correct'] = true;
     $multiple = do_blocks( '<!-- wp:kekidi/quiz ' . wp_json_encode( array( 'choices' => $choices ) ) . ' /-->' );
     $check( false !== strpos( $multiple, 'Plusieurs réponses possibles.' ) && 2 === substr_count( $multiple, 'type="checkbox"' ), 'Consigne multiple uniquement avec plusieurs bonnes réponses' );
+    $six_choices = array_merge( $choices, array_fill( 0, 3, array( 'label' => 'Autre réponse', 'correct' => false ) ), array( array( 'label' => 'Dernière réponse', 'correct' => true ) ) );
+    $six_content = '<!-- wp:kekidi/quiz ' . wp_json_encode( array( 'choices' => $six_choices ) ) . ' /-->';
+    $request->set_body_params( array( 'content' => $six_content ) );
+    $check( 200 === rest_do_request( $request )->get_status(), 'Un éditeur peut publier un quiz à six propositions' );
+    $six_rendered = do_blocks( $six_content );
+    $check( 6 === substr_count( $six_rendered, 'type="checkbox"' ) && false !== strpos( $six_rendered, 'F.' ), 'La sixième proposition est rendue' );
+    $six_choices[] = array( 'label' => 'Septième réponse', 'correct' => false );
+    $request->set_body_params( array( 'content' => '<!-- wp:kekidi/quiz ' . wp_json_encode( array( 'choices' => $six_choices ) ) . ' /-->' ) );
+    $check( 400 === rest_do_request( $request )->get_status(), 'La septième proposition bloque la publication' );
     $request->set_body_params( array( 'title' => 'Titre modifié', 'content' => '<!-- wp:paragraph --><p>Réponse classique</p><!-- /wp:paragraph -->' ) );
     $check( 200 === rest_do_request( $request )->get_status(), 'Conversion vers une réponse classique' );
     $check( $url === get_permalink( $post_id ), 'Permalien stable après changement de titre et de format' );
     $check( $before == array_map( 'get_post', array( 1001, 1002, 1003 ) ), 'Les anciens articles restent intacts' );
-    echo "Éditeur : brouillon, publication, validation, réponse unique, conversion et URL stable vérifiés.\n";
+    echo "Éditeur : brouillon, publication, limite à six propositions, réponse unique, conversion et URL stable vérifiés.\n";
 } finally {
     if ( $post_id ) {
         wp_delete_post( $post_id, true );

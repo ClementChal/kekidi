@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Kekidi — Quiz
  * Description: Réponses quiz éditables dans Gutenberg, avec conservation du dernier résultat dans le navigateur.
- * Version: 1.1.6
+ * Version: 1.1.7
  * Requires at least: 6.6
  * Requires PHP: 7.4
  * License: GPL-2.0-or-later
@@ -22,8 +22,8 @@ defined( 'ABSPATH' ) || exit;
  */
 function kekidi_quiz_error( array $attributes ): string {
 	$choices = $attributes['choices'] ?? array();
-	if ( ! is_array( $choices ) || count( $choices ) < 1 || count( $choices ) > 5 ) {
-		return 'Le quiz doit contenir de 1 à 5 propositions.';
+	if ( ! is_array( $choices ) || count( $choices ) < 1 || count( $choices ) > 6 ) {
+		return 'Le quiz doit contenir de 1 à 6 propositions.';
 	}
 	$correct = false;
 	foreach ( $choices as $choice ) {

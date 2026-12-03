@@ -2,6 +2,7 @@
   const { createElement: el } = wp.element;
   const { InnerBlocks, useBlockProps } = wp.blockEditor;
   const { Button, CheckboxControl, Notice, TextControl } = wp.components;
+  const maxChoices = 6;
   const defaults = [{ label: '', correct: true }, { label: '', correct: false }];
   const explanation = [['core/group', {
     tagName: 'section', className: 'answer-detail', layout: { type: 'default' }, lock: { move: true, remove: true },
@@ -20,7 +21,7 @@
         label: typeof choice?.label === 'string' ? choice.label : '', correct: choice?.correct === true,
       }));
       const correctCount = choices.filter(choice => choice.correct).length;
-      const valid = choices.length >= 1 && choices.length <= 5 && correctCount > 0 && choices.every(choice => choice.label.trim());
+      const valid = choices.length >= 1 && choices.length <= maxChoices && correctCount > 0 && choices.every(choice => choice.label.trim());
       const update = (index, value) => setAttributes({ choices: choices.map((choice, i) => i === index ? { ...choice, ...value } : choice) });
       const move = (index, direction) => {
         const next = choices.slice();
@@ -30,7 +31,7 @@
       return el('div', useBlockProps({ className: 'kekidi-quiz-editor' }),
         el('h2', {}, 'Réponse quiz'),
         el('p', {}, 'Renseignez les propositions et cochez les bonnes réponses. Testez le quiz avec Prévisualiser.'),
-        !valid && el(Notice, { status: 'warning', isDismissible: false }, 'Avant publication : 1 à 5 propositions renseignées et au moins une bonne réponse.'),
+        !valid && el(Notice, { status: 'warning', isDismissible: false }, `Avant publication : 1 à ${maxChoices} propositions renseignées et au moins une bonne réponse.`),
         el('p', { className: 'kekidi-quiz-editor-instructions' }, correctCount > 1 ? 'Plusieurs réponses possibles.' : 'Une seule réponse possible.'),
         ...choices.map((choice, index) => el('div', { className: 'kekidi-quiz-editor-choice', key: index },
           el(TextControl, { label: `Proposition ${String.fromCharCode(65 + index)}`, value: choice.label, onChange: label => update(index, { label }) }),
@@ -41,7 +42,7 @@
             el(Button, { isDestructive: true, disabled: choices.length <= 1, onClick: () => setAttributes({ choices: choices.filter((_, i) => i !== index) }) }, 'Supprimer'),
           ),
         )),
-        el(Button, { variant: 'secondary', disabled: choices.length >= 5, onClick: () => setAttributes({ choices: [...choices, { label: '', correct: false }] }) }, 'Ajouter une proposition'),
+        el(Button, { variant: 'secondary', disabled: choices.length >= maxChoices, onClick: () => setAttributes({ choices: [...choices, { label: '', correct: false }] }) }, 'Ajouter une proposition'),
         el(InnerBlocks, { template: explanation, renderAppender: InnerBlocks.ButtonBlockAppender }),
       );
     },

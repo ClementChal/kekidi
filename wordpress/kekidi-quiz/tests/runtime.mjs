@@ -3,7 +3,8 @@ import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
 
 const script = readFileSync(new URL('../block/view.js', import.meta.url), 'utf8');
-const expected = [true, true, false, true, true];
+const expected = [true, true, false, true, true, true];
+const selectionCount = 2 ** expected.length;
 const classList = () => {
   const values = new Set();
   return { add: value => values.add(value), contains: value => values.has(value), toggle(value, on) { on ? values.add(value) : values.delete(value); } };
@@ -35,7 +36,7 @@ function fixture({ storage = new Map(), blocked = false, answers = expected, red
   };
 }
 
-Array.from({ length: 32 }, (_, mask) => {
+Array.from({ length: selectionCount }, (_, mask) => {
   const selected = expected.map((_, i) => Boolean(mask & (1 << i)));
   const f = fixture();
   f.choose(selected); f.click();
@@ -58,12 +59,12 @@ Array.from({ length: 32 }, (_, mask) => {
   assert(!fresh.button.hidden); assert(fresh.explanation.inert);
   fresh.choose(expected); fresh.click();
   assert.equal(JSON.parse(f.storage.get('kekidi:quiz:44')), true);
-  const retry = fixture({ storage: f.storage }); retry.choose([false, false, true, false, false]); retry.click();
+  const retry = fixture({ storage: f.storage }); retry.choose(expected.map(correct => !correct)); retry.click();
   assert.equal(JSON.parse(f.storage.get('kekidi:quiz:44')), false);
 });
 
 const partial = fixture();
-partial.choose([true, false, false, false, false]);
+partial.choose(expected.map((_, index) => index === 0));
 assert.equal(partial.storage.size, 0, 'Aucun stockage avant validation');
 partial.click();
 const previous = partial.storage.get('kekidi:quiz:44');
@@ -87,4 +88,4 @@ assert.equal(single.bursts[0].position.y, 125);
   assert.equal(f.bursts.length, 0); assert.equal(f.result.dataset.state, 'correct');
   assert.equal(f.storage.get('kekidi:quiz:44'), 'true');
 });
-console.log('32 sélections ; résultat booléen uniquement ; formulaire neuf ; résultat remplaçable ; absence de stockage avant validation ; ancien format ignoré ; stockage bloqué ; texte au singulier : vérifiés.');
+console.log(`${selectionCount} sélections ; résultat booléen uniquement ; formulaire neuf ; résultat remplaçable ; absence de stockage avant validation ; ancien format ignoré ; stockage bloqué ; texte au singulier : vérifiés.`);
